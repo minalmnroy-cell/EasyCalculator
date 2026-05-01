@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai unique Calc</title>
+    <style>
+        /* মেইন বডি এবং ব্যাকগ্রাউন্ড */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background-color: #1a1e29;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* ক্যালকুলেটর কন্টেইনার - ফ্লোটিং এফেক্ট */
+        .calculator {
+            position: relative;
+            width: 330px;
+            background: linear-gradient(145deg, #1e222e, #181b25);
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 20px 20px 60px #161922, -20px -20px 60px #1e2330;
+            overflow: hidden;
+        }
+
+        /* ডিসপ্লে স্ক্রিন - ইউনিকে গ্লাস এফেক্ট */
+        .display-area {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        #result {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #4cd137;
+            font-size: 40px;
+            text-align: right;
+            outline: none;
+            font-weight: 300;
+        }
+
+        /* বাটন গ্রিড */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        /* ইউনিক গোল বাটন ডিজাইন */
+        button {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            border: none;
+            background: #1e222e;
+            color: #d1d8e0;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 6px 6px 12px #161922, -6px -6px 12px #262c3c;
+            transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* বাটন প্রেস করলে দমে যাওয়ার এফেক্ট */
+        button:active {
+            box-shadow: inset 4px 4px 8px #161922, inset -4px -4px 8px #262c3c;
+            transform: scale(0.95);
+        }
+
+        /* স্পেশাল বাটন কালার */
+        .operator { color: #fbc531; font-size: 24px; }
+        .clear { background: #e84118; color: white; box-shadow: 6px 6px 12px #9e2a10, -6px -6px 12px #ff5820; }
+        .clear:active { box-shadow: inset 4px 4px 8px #9e2a10, inset -4px -4px 8px #ff5820; }
+
+        /* '=' বাটনটি একটু বড় এবং ইউনিকে */
+        .equal {
+            background: #0097e6;
+            color: white;
+            grid-column: span 2;
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 6px 6px 12px #006da5, -6px -6px 12px #00c1ff;
+        }
+        .equal:active { box-shadow: inset 4px 4px 8px #006da5, inset -4px -4px 8px #00c1ff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <div class="display-area">
+            <input type="text" id="result" placeholder="0" readonly>
+        </div>
+
+        <div class="buttons">
+            <button onclick="clearScreen()" class="clear">C</button>
+            <button onclick="backspace()" class="operator">⌫</button>
+            <button onclick="press('/')" class="operator">÷</button>
+            <button onclick="press('*')" class="operator">×</button>
+
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button onclick="press('-')" class="operator">−</button>
+
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button onclick="press('+')" class="operator">+</button>
+
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button onclick="press('.')">.</button>
+
+            <button onclick="press('0')">0</button>
+            <button onclick="calculate()" class="equal">=</button>
+        </div>
+    </div>
+
+    <script>
+        /* JavaScript লজিক */
+        let resultField = document.getElementById('result');
+
+        function press(val) {
+            if (resultField.value === "0" || resultField.value === "Error") {
+                resultField.value = val;
+            } else {
+                resultField.value += val;
+            }
+        }
+
+        function clearScreen() { resultField.value = "0"; }
+
+        function backspace() {
+            resultField.value = resultField.value.slice(0, -1);
+            if (resultField.value === "") resultField.value = "0";
+        }
+
+        function calculate() {
+            try {
+                resultField.value = eval(resultField.value);
+            } catch (e) {
+                resultField.value = "Error";
+                setTimeout(clearScreen, 1500);
+            }
+        }
+    </script>
+</body>
+</html>
